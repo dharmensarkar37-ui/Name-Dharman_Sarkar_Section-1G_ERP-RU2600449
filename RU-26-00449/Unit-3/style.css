@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #dbeafe, #f1f5f9);
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* Flexbox layout to center the card */
+.page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* CSS Box Model: margin, padding, and border explicitly applied */
+.student-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 720px;
+  width: 100%;
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 28px;
+  margin: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover effect */
+.student-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.2);
+  border-color: #2563eb;
+}
+
+.photo-section {
+  flex-shrink: 0;
+}
+
+.student-photo {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #2563eb;
+  padding: 4px;
+  background-color: #eff6ff;
+  display: block;
+}
+
+.info-section {
+  flex: 1;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.student-name {
+  font-size: 1.8rem;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.course-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 16px;
+}
+
+.details-list {
+  list-style: none;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 14px;
+  margin-bottom: 18px;
+}
+
+.details-list li {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.theme-btn {
+  padding: 9px 16px;
+  border: 1px solid #2563eb;
+  background-color: #2563eb;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Optional dark mode styles toggled via script.js */
+body.dark-theme {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+}
+
+body.dark-theme .student-card {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark-theme .student-name {
+  color: #f8fafc;
+}
+
+body.dark-theme .details-list {
+  border-top-color: #334155;
+}
+
+/* Media query for mobile/small screens */
+@media (max-width: 600px) {
+  .student-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    margin: 8px;
+    gap: 18px;
+  }
+
+  .student-photo {
+    width: 135px;
+    height: 135px;
+  }
+
+  .student-name {
+    font-size: 1.5rem;
+  }
+
+  .details-list {
+    text-align: left;
+  }
+}
